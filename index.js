@@ -4,9 +4,13 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 // const userRoutes = require('./routes/userRoutes');
 const { registerUser, loginUser, getUserProfile, updateUser, deleteUser } = require('./controllers/userControllers');
+const { addProduct, getProducts, updateProduct, deleteProduct } = require('./controllers/productControllers');
+const { createOrder, getOrders, updateOrder, deleteOrder } = require('./controllers/orderControllers');
 const { protect } = require('./middleware/authMiddleware');
 const productRoutes = require('./routes/productRoutes');
 const path = require('path');
+
+
 
 dotenv.config();
 
@@ -31,7 +35,6 @@ app.get('/', (req, res) => {
 
 
 // user routes
-// app.use('/api/users', userRoutes);
 
 app.post('/api/users/register', registerUser);
 app.post('/api/users/login', loginUser);
@@ -41,7 +44,25 @@ app.delete('/api/users/delete', protect, deleteUser);
 
 
 // product routes
+
 app.use('/api/products', productRoutes);
+
+const uploadFields = productRoutes.uploadFields;
+
+app.post('/api/products', addProduct);
+app.get('/api/products', getProducts);
+app.put('/api/products/:name', updateProduct);
+app.delete('/api/products/:name', deleteProduct);
+
+
+// order routes
+
+app.post('/api/orders', createOrder);
+app.get('/api/orders', getOrders);
+app.put('/api/orders/:id', updateOrder);
+app.delete('/api/orders/:id', deleteOrder);
+
+
 
 
 
